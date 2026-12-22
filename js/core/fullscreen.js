@@ -1,0 +1,2 @@
+/* PintuVerse - Core: fullscreen helper */
+window.__fs=()=>{const d=document.documentElement,fn=d.requestFullscreen||d.webkitRequestFullscreen||d.msRequestFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement||!fn)return Promise.resolve();const go=a=>{const p=a?fn.call(d,{navigationUI:'hide'}):fn.call(d);return p&&p.then?p:Promise.resolve()};try{return go(1).catch(()=>go(0))}catch(e){try{return go(0)}catch(e2){return Promise.reject(e2)}}};

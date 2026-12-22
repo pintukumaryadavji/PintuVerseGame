@@ -1,0 +1,5 @@
+/* PintuVerse - Core: sound effects */
+const SFX=(()=>{let ctx=null,on=true;try{on=localStorage.getItem('pv_snd')!=='0'}catch(e){}
+ const C=()=>{try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(e){}return ctx};
+ const tone=(f,d,t='sine',v=.07,at=0)=>{if(!on)return;const c=C();if(!c)return;const o=c.createOscillator(),g=c.createGain(),T=c.currentTime+at;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,T);g.gain.exponentialRampToValueAtTime(.0001,T+d);o.connect(g);g.connect(c.destination);o.start(T);o.stop(T+d)};
+ return{get on(){return on},set(v){on=v;try{localStorage.setItem('pv_snd',v?'1':'0')}catch(e){}},click(){tone(660,.07,'square',.04)},over(){tone(330,.18,'sawtooth');tone(247,.18,'sawtooth',.07,.18);tone(165,.35,'sawtooth',.07,.36)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.08,i*.12))},dice(){for(let i=0;i<7;i++)tone(180+Math.random()*260,.05,'square',.05,i*.07)},move(){tone(540,.06,'triangle',.08)},kill(){tone(320,.12,'sawtooth',.1);tone(140,.3,'sawtooth',.1,.1)},eat(){tone(720,.07,'sine',.09);tone(1040,.09,'sine',.07,.06)}}})();

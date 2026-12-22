@@ -1,0 +1,2 @@
+/* PintuVerse - UI: game card */
+const GameCard=React.memo(({x,best,pl,onPick})=>html`<div class="card game" onClick=${()=>onPick(x.id)}><div class="art" dangerouslySetInnerHTML=${{__html:ART[x.id]}}></div><div class="grow"><h3>${x.name}</h3><span class="badge">${best?'★ '+best+' pts':'New'}</span></div><div class="pcount">● ${pl||0} ${pl===1?'player':'players'}${x.top?' · 🔥 Top Pick':''}</div><div class="mute gsub">${x.d}</div><button class="pri" style=${{width:'100%',marginTop:10}} onClick=${e=>{e.stopPropagation();onPick(x.id)}}>Play Now</button></div>`);
