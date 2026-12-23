@@ -1,0 +1,19 @@
+/* Phone comfort: no double-tap zoom, text selection or pull-to-refresh while playing */
+/* zero specificity: never overrides a game's own touch-action */
+:where(.fs button){touch-action:manipulation}
+.fs{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.fs button,.fs canvas,.fs img{-webkit-user-select:none;user-select:none}
+.fs .fsov{overflow:auto}
+.fs .fsbox{max-height:calc(100dvh - 24px);overflow:auto}
+/* Short landscape phones: keep the top-right buttons clear of Moto Rider and Cricket Memory panels */
+@media (orientation:landscape) and (max-height:500px){
+ .fs:has(.mt) .fsstat,.fs:has(.cm) .fsstat{display:none}
+ .fs .mgar{top:4px;transform:translateX(-50%) scale(.8);transform-origin:top center}
+ .fs .cm .cm-hud{padding-right:190px}
+}
+
+/* Toast sits at the bottom so it never covers the header */
+.toast{top:auto!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;width:max-content;max-width:90vw;text-align:center}
+
+/* How to Play: lambi instructions left se padhna aasaan */
+.fsbox p{text-align:left;line-height:1.6;text-wrap:pretty}

@@ -12,9 +12,11 @@ function Flappy({lv,onEnd}){
   const mk=(w,h)=>{const o=document.createElement('canvas');o.width=Math.max(1,Math.ceil(w));o.height=Math.max(1,Math.ceil(h));return o};
   const rr=(g,x0,y0,w,h,r)=>{g.beginPath();g.moveTo(x0+r,y0);g.arcTo(x0+w,y0,x0+w,y0+h,r);g.arcTo(x0+w,y0+h,x0,y0+h,r);g.arcTo(x0,y0+h,x0,y0,r);g.arcTo(x0,y0,x0+w,y0,r);g.closePath()};
   const PIPEC=[[0,'#0b5a2c'],[.12,'#1f9d4c'],[.3,'#58ea8a'],[.42,'#b9ffd0'],[.55,'#3fd070'],[.85,'#17863f'],[1,'#0a4f26']];
+  let cap=2,vg=null,slow=0,nF=0,buzz=false;
   const build=()=>{
-   const r=el.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2.5),cw=Math.max(240,r.width),ch=Math.max(240,r.height);
+   const r=el.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,cap),cw=Math.max(240,r.width),ch=Math.max(240,r.height);
    c.width=Math.round(cw*dpr);c.height=Math.round(ch*dpr);S=c.height/H;W=c.width/S;
+   vg=x.createRadialGradient(c.width/2,c.height*.45,c.height*.25,c.width/2,c.height/2,Math.hypot(c.width,c.height)*.6);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(8,4,30,.42)');
    x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
    let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
    let g,gr;
@@ -195,6 +197,7 @@ function Flappy({lv,onEnd}){
    if(lvBn>0){const a=Math.min(1,lvBn*1.3,(2.4-lvBn)*4);x.globalAlpha=a;x.fillStyle='rgba(8,0,30,.55)';x.fillRect(0,H*.28,W,118);x.fillStyle='rgba(155,231,255,.8)';x.fillRect(0,H*.28,W,3);x.fillRect(0,H*.28+115,W,3);x.font='900 60px "Arial Black",system-ui,sans-serif';x.lineWidth=10;x.strokeStyle='rgba(20,10,60,.9)';x.strokeText('LEVEL '+P.lvl,W/2,H*.28+66);x.fillStyle='#9be7ff';x.fillText('LEVEL '+P.lvl,W/2,H*.28+66);x.font='800 20px system-ui,sans-serif';x.fillStyle='#ffe9a8';x.fillText(TN[thA]+'  \u00b7  faster  \u00b7  narrower gaps'+(P.lvl>=3?'  \u00b7  moving pipes':''),W/2,H*.28+100);x.globalAlpha=1}
    if(P.mode==='dead'&&P.fb&&P.sc>0){x.globalAlpha=.7+.3*Math.sin(tm*10);x.font='900 54px "Arial Black",system-ui,sans-serif';x.lineWidth=10;x.strokeStyle='rgba(20,10,60,.9)';x.strokeText('NEW BEST!',W/2,H*.4);x.fillStyle='#ffd23f';x.fillText('NEW BEST!',W/2,H*.4);x.globalAlpha=1}
    x.setTransform(1,0,0,1,0,0);
+   if(cap===2){x.fillStyle=vg;x.fillRect(0,0,c.width,c.height)}
    if(lf>0){x.fillStyle='rgba(255,230,150,'+lf*.35+')';x.fillRect(0,0,c.width,c.height)}
    if(flash>0){x.fillStyle='rgba(255,80,60,'+(flash*.45)+')';x.fillRect(0,0,c.width,c.height)}
   };
@@ -203,7 +206,13 @@ function Flappy({lv,onEnd}){
    P.v=FLAP;P.wing=0;emit(6,bxf()-20,P.y+10,{a0:2.4,a1:1.2,v0:40,v:90,l:.45,r:5,c:['rgba(255,255,255,.8)','rgba(255,240,200,.7)']});SFX.move()};
   const key=e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='w'||e.key==='W'){if(!e.repeat)flap();e.preventDefault()}};
   const pd=e=>{e.preventDefault();flap()};
-  const frame=t=>{raf=requestAnimationFrame(frame);if(PVT.paused){last=0;return}const dt=last?Math.min(.034,(t-last)/1000):0;last=t;update(dt);draw()};
+  const frame=t=>{raf=requestAnimationFrame(frame);if(PVT.paused){last=0;return}const raw=last?(t-last)/1000:0,dt=Math.min(.05,raw);last=t;
+   // small physics steps keep flight and collisions even on slow frames
+   const n=Math.max(1,Math.ceil(dt*120));for(let i=0;i<n;i++)update(dt/n);
+   if(P.mode==='dead'&&!buzz){buzz=true;navigator.vibrate&&navigator.vibrate(80)}
+   // weak phone: lower the resolution once or twice instead of stuttering
+   if(raw>0&&raw<.2){slow+=raw;if(++nF===90){if(slow/90>.024&&cap>1.2){cap=cap===2?1.5:1.2;build()}slow=0;nF=0}}
+   draw()};
   build();C.sc&&C.sc(0);update(0);draw();
   const ro=new ResizeObserver(()=>{build();draw()});ro.observe(el);
   window.addEventListener('keydown',key);el.addEventListener('pointerdown',pd,{passive:false});

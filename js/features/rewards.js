@@ -3,7 +3,7 @@ const SPIN_PR=[{c:10,w:22},{c:150,w:3},{c:25,w:24},{c:100,w:8},{xp:40,w:10},{c:3
 function Rewards({me,claim,persist,setToast}){
  const[now,setNow]=useState(Date.now()),[rot,setRot]=useState(0),[busy,setBusy]=useState(false),[won,setWon]=useState(null);
  useEffect(()=>{const t=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(t)},[]);
- const k=new Date(now).toISOString().slice(0,10),y=new Date(now-864e5).toISOString().slice(0,10),claimed=me.lastClaim===k,alive=claimed||me.lastClaim===y,cur=alive?(me.streak||0):0;
+ const k=dayKey(now),y=dayKey(now-864e5),claimed=me.lastClaim===k,alive=claimed||me.lastClaim===y,cur=alive?(me.streak||0):0;
  const nxt=claimed?cur:cur+1,today=claimed?0:Math.min(nxt,7),doneTo=claimed?Math.min(cur,7):Math.min(nxt,7)-1,amt=d=>50+d*10,spun=me.lastSpin===k;
  const d0=new Date(now),ms=Math.max(0,Date.UTC(d0.getUTCFullYear(),d0.getUTCMonth(),d0.getUTCDate()+1)-now),pad=n=>String(n).padStart(2,'0'),cd=pad(ms/36e5|0)+':'+pad(ms%36e5/6e4|0)+':'+pad(ms%6e4/1e3|0);
  const lab=p=>p.c?String(p.c):'+'+p.xp,sub=p=>p.c?'COINS':'XP';

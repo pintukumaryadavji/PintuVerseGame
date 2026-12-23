@@ -1,9 +1,18 @@
 /* PintuVerse - App: root component */
+/* Home banner: corner button cycles the artwork; 0 = original image */
+const BANNERS=9;
+function HomeBanner({onPlay}){
+ const[n,setN]=React.useState(()=>{try{return (Number(localStorage.getItem('pv_banner'))|0)%BANNERS||0}catch(e){return 0}});
+ const[open,setOpen]=React.useState(false);
+ const choose=v=>{setOpen(false);setN(v);try{localStorage.setItem('pv_banner',v)}catch(e){}};
+ return html`<section class=${'hero2 xban'+(n?' xb'+n:'')} aria-label="PintuVerse - Game Hub by Pintu Kumar"><button type="button" class="xswap" onClick=${()=>setOpen(!open)} title="Theme badlo" aria-label="Theme badlo" aria-expanded=${open}>🎨</button>${open&&html`<div class="xpick">${['🎄','🐉','🍭','👑','⚓','🌌','✨','🔔','🎮'].map((e,i)=>html`<button type="button" key=${i} class=${i===n?'on':''} aria-label=${'Theme '+(i+1)} onClick=${()=>choose(i)}>${e}</button>`)}</div>`}<button class="pri glow xplay" onClick=${onPlay}>▶ Play Now</button></section>`;
+}
+
 function App(){
  const[boot,setBoot]=useState(false),[shared,setShared]=useState(false),[uid,setUid]=useState('local'),[me,setMe]=useState(null),
   [authed,setAuthed]=useState(false),[view,setView]=useState('home'),[game,setGame]=useState(null),[lv,setLv]=useState(null),
   [res,setRes]=useState(null),[run,setRun]=useState(0),[rows,setRows]=useState([]),[onl,setOnl]=useState(null),[nm,setNm]=useState(''),[err,setErr]=useState(''),[mode,setMode]=useState('login'),[owner,setOwner]=useState(false),[toast,setToast]=useState(''),
-  [chm,setChm]=useState(false),[duel,setDuel]=useState(null),[sure,setSure]=useState(false),[dnIn,setDnIn]=useState(''),[base,setBase]=useState('home'),[delAsk,setDelAsk]=useState(false),[howOn,setHowOn]=useState(true),[hm,setHm]=useState(null),[dd,setDd]=useState(false),[ddPos,setDdPos]=useState({top:70,left:12,width:300}),[lgChk,setLgChk]=useState(false),[lgDone,setLgDone]=useState(false),[edName,setEdName]=useState(''),[edAv,setEdAv]=useState(0);
+  [chm,setChm]=useState(false),[duel,setDuel]=useState(null),[sure,setSure]=useState(false),[dnIn,setDnIn]=useState(''),[base,setBase]=useState('home'),[delAsk,setDelAsk]=useState(false),[howOn,setHowOn]=useState(true),[hm,setHm]=useState(null),[dd,setDd]=useState(false),[mn,setMn]=useState(false),[ddPos,setDdPos]=useState({top:70,left:12,width:300}),[lgChk,setLgChk]=useState(false),[lgDone,setLgDone]=useState(false),[edName,setEdName]=useState(''),[edAv,setEdAv]=useState(0);
  const dbR=useRef(null),G=useRef({});G.current={me,game,lv,uid,chm,duel};
  const isM=view==='pick'||view==='play'||view==='result',pv=isM?base:view;
  useEffect(()=>{window.scrollTo({top:0,behavior:'smooth'})},[pv]);
@@ -32,6 +41,7 @@ function App(){
  const pick=React.useCallback(id=>{enterFs();setGame(id);if(id==='ludo'){setDuel(null);setChm(false);start('medium',true)}else setView('pick')},[]);
 
  const persist=async o=>{setMe(o);const {id,...data}=o;lsSet(data);try{dbR.current?await dbR.current.collection('scores').doc(uid).set(data):lsSet(data)}catch(e){setErr('Could not save score, please try again')}};
+ const meR=React.useRef();meR.current=me;window.__pvCoins=me?.coins||0;React.useEffect(()=>{const h=e=>{const m=meR.current;if(m)persist({...m,coins:(m.coins||0)+e.detail})};window.addEventListener('pv-coins',h);return()=>window.removeEventListener('pv-coins',h)},[]);
  const doLogin=(raw,kind)=>{console.log('Login clicked',raw,kind);
   try{let n=(raw==null?'':String(raw)).trim().slice(0,24);if(kind==='guest')n='Guest_'+(1000+Math.random()*9000|0);if(!n)n='Guest';console.log('Login clicked',n);
    LSK='pv_u_'+n.toLowerCase();try{localStorage.setItem('pintuverse_user',n)}catch(e){}
@@ -47,7 +57,7 @@ function App(){
   o={...me,total:(me.total||0)+pts,xp,coins:(me.coins||0)+earn+bonus+extra+XM_BONUS.take(),plays:(me.plays||0)+1,best:{...(me.best||{}),[game]:Math.max(me.best?.[game]||0,pts)},ch:chWin?{d:td,done:1}:me.ch,chWins:(me.chWins||0)+(chWin?1:0),q:qUp(me.q,pts,game)};
   setRes({raw,pts,game,lv,earn,bonus,chWin,duelWin,duel,lvUp:l1>l0?l1:0,newBest:pts>(me.best?.[game]||0)});setDuel(null);setView('result');await persist(o);
   try{const hd=dbR.current?.collection('history').doc(G.current.uid);if(hd){const p=(await hd.get()).data()?.p||[];await hd.set({name:me.name,p:[{game,lv,pts,ts:Date.now()},...p].slice(0,200)})}}catch(e){}};
- const claim=async()=>{const d=new Date(),k=d.toISOString().slice(0,10),y=new Date(d-864e5).toISOString().slice(0,10);if(me.lastClaim===k)return;const st=me.lastClaim===y?(me.streak||0)+1:1,amt=50+Math.min(st,7)*10;setToast('+'+amt+' coins daily bonus! Streak: '+st+' days');await persist({...me,coins:(me.coins||0)+amt,streak:st,lastClaim:k})};
+ const claim=async()=>{const d=new Date(),k=dayKey(d),y=dayKey(d-864e5);if(me.lastClaim===k)return;const st=me.lastClaim===y?(me.streak||0)+1:1,amt=50+Math.min(st,7)*10;setToast('+'+amt+' coins daily bonus! Streak: '+st+' days');await persist({...me,coins:(me.coins||0)+amt,streak:st,lastClaim:k})};
  const start=(l,keep)=>{enterFs();setHowOn(!keep);setRun(x=>x+1);setLv(l);setRes(null);setView('play')};
  const go=v=>{setView(v);if(v!=='pick'&&v!=='play'&&v!=='result'){setBase(v);setDuel(null);setChm(false)}};
  const beat=(u,gid)=>{enterFs();setDuel({n:u.name,g:gid,t:u.best[gid]});setChm(false);setGame(gid);setView('pick')};
@@ -71,6 +81,7 @@ function App(){
  const dn=me.dn||(owner?'PINTU KUMAR':(me.name||'').toUpperCase());
  const pc={};GAMES.forEach(g=>{pc[g.id]=rows.filter(r=>(r.best?.[g.id]||0)>0).length});const VIRAL=['ludo','flappy','g2048','fruit','ttt'].map(id=>GAMES.find(g=>g.id===id));const TOP5=['rival','snake','moto','ludo','memory'].map(id=>GAMES.find(g=>g.id===id));
  const xpv=me.xp??me.total??0,Lv=lvlOf(xpv),nx=60*Lv*Lv,closeHm=()=>setHm(null);
+ const askLogout=()=>{setDd(false);setLgChk(false);setLgDone(false);setHm('logout')};
  const openDd=e=>{e.stopPropagation();if(dd){setDd(false);return}const r=e.currentTarget.getBoundingClientRect(),w=Math.min(320,window.innerWidth-24);setDdPos({top:r.bottom+8,left:Math.min(Math.max(12,r.right-w),window.innerWidth-w-12),width:w});setDd(true)};
  const viewProfile=()=>{setDd(false);go('profile');window.scrollTo({top:0,behavior:'smooth'})};
  const openEdit=()=>{setDd(false);setEdName(dn);setEdAv(me.av||0);setHm('edit')};
@@ -80,13 +91,14 @@ function App(){
  const best=Object.values(me.best||{});
  const ACH=[['First Game','Play your first game',(me.plays||0)>=1],['Getting Hooked','Play 10 games',(me.plays||0)>=10],['Explorer','Set a best score in 5 different games',Object.keys(me.best||{}).length>=5],['Century','Score 100+ points in one game',Math.max(0,...best)>=100],['Rich','Collect 500 coins',(me.coins||0)>=500],['Challenger','Win a Daily Challenge',(me.chWins||0)>=1],['On Fire','Reach a 3-day streak',(me.streak||0)>=3],['Pro Player','Reach Level 5',Lv>=5]];
  const _dk=qDay(),rdot=!!me&&(me.lastClaim!==_dk||me.lastSpin!==_dk||questsFor(me).some(x=>x.done&&!x.claimed));
- const nav=[['home','Home'],['games','Games'],['board','Leaderboard'],...(shared?[['online','Play Online']]:[]),['rewards','Rewards'],['profile','Profile']];
+ const nav=[['home','Home'],['games','Games'],['board','Leaderboard'],...(shared?[['online','Play Online']]:[]),['history','Play History'],['rewards','Rewards'],['profile','Profile']];
  return html`<div>
  <header><div style=${{display:'flex',alignItems:'center',gap:10,cursor:'pointer'}} onClick=${()=>go('home')}><img src=${IMG_LOGO} alt="" style=${{width:42,height:42,borderRadius:12}}/><div class="logo">PintuVerse<small>BY PINTU KUMAR</small></div></div>
-  <nav>${nav.map(([k,l])=>html`<button key=${k} class=${pv===k?'on':''} onClick=${()=>go(k)}>${l}${k==='rewards'&&rdot&&html`<i class="nvdot"></i>`}</button>`)}${owner&&html`<button class=${pv==='admin'?'on':''} onClick=${()=>go('admin')}>Admin</button>`}
-  <button class="cbtn fsb" aria-label="Toggle fullscreen" title="Fullscreen" onClick=${toggleFs}>⛶</button><button class="chip cbtn" aria-label="My coins" onClick=${()=>{setDd(false);setHm('coins')}}><i class="coin"></i> <${Count} v=${me.coins||0}/></button><span class="hi">Hi, ${me.name} 👋</span><button class="chip cbtn" aria-label="Account menu" onClick=${openDd}><${Av} u=${me} size=${22} cls="mini"/> ${dn} ▾</button><button onClick=${()=>{setDd(false);setLgChk(false);setLgDone(false);setHm('logout')}}>Logout</button></nav></header>
+  <nav id="mainnav" class=${mn?'open':''}>${nav.map(([k,l])=>html`<button key=${k} class=${pv===k?'on':''} onClick=${()=>{setMn(false);go(k)}}>${l}${k==='rewards'&&rdot&&html`<i class="nvdot"></i>`}</button>`)}${owner&&html`<button class=${pv==='admin'?'on':''} onClick=${()=>{setMn(false);go('admin')}}>Admin</button>`}
+  <button class="mlogout" onClick=${()=>{setMn(false);askLogout()}}>Logout</button></nav>
+  <div class="hright"><button class="chip cbtn" aria-label="My coins" onClick=${()=>{setDd(false);setMn(false);setHm('coins')}}><i class="coin"></i> <${Count} v=${me.coins||0}/></button><button class="cbtn avbtn" aria-label="Account menu" title=${dn} onClick=${e=>{setMn(false);openDd(e)}}><${Av} u=${me} size=${30} cls="mini"/></button><button class="hlogout" onClick=${askLogout}>Logout</button><button class="burger" aria-label="Menu" aria-expanded=${mn} aria-controls="mainnav" onClick=${()=>{setDd(false);setMn(!mn)}}>${mn?'✕':'☰'}${rdot&&!mn&&html`<i class="nvdot"></i>`}</button></div></header>
  ${err&&html`<p style=${{color:'var(--b)'}}>${err}</p>`}
- ${pv==='home'&&html`<section class="hero2 xban" role="img" aria-label="PintuVerse - Merry Christmas - Game Hub by Pintu Kumar"><button class="pri glow xplay" onClick=${()=>pick('rival')}>▶ Play Now</button></section>
+ ${pv==='home'&&html`<${HomeBanner} onPlay=${()=>pick('rival')}/>
   <${XmasFest} me=${me} persist=${persist} setToast=${setToast}/>
   <${TodayStrip} me=${me} go=${go}/>
   <${Wallet} me=${me} onClaim=${claim}/>
@@ -95,8 +107,9 @@ function App(){
   <h2 class="sec">Viral Games</h2><div class="ggrid">${VIRAL.map(x=>html`<${GameCard} key=${x.id} x=${x} best=${me.best?.[x.id]} pl=${pc[x.id]} onPick=${pick}/>`)}</div>
   <h2 class="sec">Top Players</h2><${Podium} rows=${rows} uid=${uid}/><p class="center"><button onClick=${()=>go('board')}>Full leaderboard</button></p>
   <h2 class="sec" id="profile-sec">Your Profile</h2><${ProfileMini} me=${me} dn=${dn} owner=${owner} onOpen=${()=>go('profile')}/>`}
- ${pv==='games'&&html`<h2 class="sec">All games</h2><div class="ggrid">${GAMES.map(x=>html`<${GameCard} key=${x.id} x=${x} best=${me.best?.[x.id]} pl=${pc[x.id]} onPick=${pick}/>`)}</div>`}
+ ${pv==='games'&&html`<${AllGames} best=${me.best} onPick=${pick}/>`}
  ${pv==='challenge'&&html`<${ChCard}/>`}
+ ${pv==='history'&&html`<${PlayHistory} name=${me.name}/>`}
  ${view==='pick'&&g&&html`<${Pick} g=${g} duel=${duel} onStart=${k=>start(k)} onClose=${closeGame}/>`}
  ${view==='play'&&g&&html`<${GameShell} key=${run} g=${g} lv=${lv} chm=${chm} me=${me} howOn=${howOn} Play=${Play} onEnd=${finish} onExit=${closeGame} onRestart=${()=>start(lv,true)}/>`}
  ${view==='result'&&res&&html`<${Over} res=${res} me=${me} onAgain=${()=>start(res.lv,true)} onLevel=${()=>setView('pick')} onHome=${closeGame}/>`}

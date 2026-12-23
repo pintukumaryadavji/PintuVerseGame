@@ -78,28 +78,29 @@ function SnakeGame({lv,onEnd,pr}){
  const box=useRef(),cv=useRef(),C=React.useContext(GC),[sc,setSc]=useState(0),[ap,setAp]=useState(0),[bn,setBn]=useState(0);
  useEffect(()=>{C.sc&&C.sc(sc)},[sc]);
  const st=useRef({s:[],prev:null,d:[1,0],nd:[1,0],f:[0,0],sc:0,n:0,g:0,B:null});
- const go=m=>{const S=st.current;if(m[0]+S.d[0]||m[1]+S.d[1])S.nd=m};
+ const go=m=>{const S=st.current,q=S.q||(S.q=[]),l=q.length?q[q.length-1]:S.d;if(q.length<2&&(m[0]+l[0]||m[1]+l[1])&&(m[0]!==l[0]||m[1]!==l[1]))q.push(m)};
  useEffect(()=>{
-  const b=box.current,c=cv.current,CS=40,W0=Math.max(300,b.clientWidth),H0=Math.max(300,b.clientHeight),ds=Math.min(W0,H0)/14,
+  const b=box.current,c=cv.current,CS=40,W0=Math.max(300,b.clientWidth),H0=Math.max(300,b.clientHeight),ds=Math.min(W0,H0)/(Math.min(W0,H0)<600?12.5:14),
    N=Math.max(8,Math.round(W0/ds)),M=Math.max(8,Math.round(H0/ds)),W=N*CS,H=M*CS,R=17.2,BS=3,BT=lv==='easy'?12000:9000,
-   wrap=true,spd={easy:150,medium:105,hard:72}[lv],S=st.current,SC=Math.min(4,Math.max(3,window.devicePixelRatio||3));
+   wrap=true,spd={easy:150,medium:105,hard:72}[lv],S=st.current,SC=Math.min(3,Math.max(2,window.devicePixelRatio||2));
   c.width=W*SC;c.height=H*SC;const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';const bg=makeLawn(W,H,SC,7,CS,wrap),cx=N>>1,cy=M>>1;
-  S.s=[[cx,cy],[cx-1,cy],[cx-2,cy]];S.t0=performance.now();S.P=[];S.T=[];S.sh=0;S.fs=S.t0;S.dead=false;S.fl=0;S.B=null;S.g=0;S.n=0;
+  {const q=bg.getContext('2d'),R0=Math.hypot(bg.width,bg.height)/2,v=q.createRadialGradient(bg.width/2,bg.height*.4,R0*.15,bg.width/2,bg.height/2,R0);v.addColorStop(0,'rgba(255,250,200,.12)');v.addColorStop(.55,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,15,5,.5)');q.save();q.setTransform(1,0,0,1,0,0);q.fillStyle=v;q.fillRect(0,0,bg.width,bg.height);q.restore()}
+  S.s=[[cx,cy],[cx-1,cy],[cx-2,cy]];S.t0=performance.now();S.P=[];S.T=[];S.sh=0;S.fs=S.t0;S.dead=false;S.q=[];S.d=S.nd=[1,0];S.fl=0;S.B=null;S.g=0;S.n=0;
   const inB=(p,B)=>B&&p[0]>=B.x&&p[0]<B.x+BS&&p[1]>=B.y&&p[1]<B.y+BS;
   const place=()=>{do{S.f=[Math.random()*N|0,Math.random()*M|0]}while(S.s.some(p=>p[0]==S.f[0]&&p[1]==S.f[1])||inB(S.f,S.B));S.fs=performance.now()};place();
   const spawnB=()=>{for(let i=0;i<80;i++){const bx=Math.random()*(N-BS+1)|0,by=Math.random()*(M-BS+1)|0,B={x:bx,y:by};if(!S.s.some(p=>p[0]>=bx-1&&p[0]<=bx+BS&&p[1]>=by-1&&p[1]<=by+BS)&&!inB(S.f,B)){B.t0=performance.now();S.B=B;setBn(1);return}}};
   const burst=(px,py,n=18,big)=>{for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1+Math.random()*(big?7:3.2);S.P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1,c:big?(i%2?'#ffd23f':'#fff'):(i%3?'#ff3b4e':'#c77dff'),r:1.5+Math.random()*(big?4.5:2.4)})}};
   const die=()=>{if(S.dead)return;S.dead=true;pr.v=1;S.sh=10;SFX.kill();setTimeout(()=>onEnd(S.sc),1000)};
-  const tick=()=>{if(S.dead)return;pr.v=S.sc;S.d=S.nd;S.prev=S.s.map(p=>[p[0],p[1]]);let h=[S.s[0][0]+S.d[0],S.s[0][1]+S.d[1]];if(wrap)h=[(h[0]+N)%N,(h[1]+M)%M];
+  const tick=()=>{if(S.dead)return;pr.v=S.sc;if(S.q.length)S.nd=S.q.shift();S.d=S.nd;S.prev=S.s.map(p=>[p[0],p[1]]);let h=[S.s[0][0]+S.d[0],S.s[0][1]+S.d[1]];if(wrap)h=[(h[0]+N)%N,(h[1]+M)%M];
    const eat=h[0]===S.f[0]&&h[1]===S.f[1],hb=inB(h,S.B),grow=eat||S.g>0,body=grow?S.s:S.s.slice(0,-1);
    if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=M||body.some(p=>p[0]===h[0]&&p[1]===h[1])){S.prev=null;die();return}
-   S.s.unshift(h);if(!grow)S.s.pop();else if(!eat)S.g--;S.t0=performance.now();
+   S.s.unshift(h);if(!grow)S.s.pop();else if(!eat)S.g--;
    if(hb){const B=S.B;S.B=null;setBn(0);S.sc+=50;setSc(S.sc);S.g+=BS;SFX.eat();const bx=(B.x+BS/2)*CS,by=(B.y+BS/2)*CS;burst(bx,by,90,true);S.T.push({x:bx,y:by,t:1.6,s:'+50',z:54});S.sh=9}
-   if(eat){S.sc+=10;setSc(S.sc);S.n++;setAp(S.n%5);SFX.eat();burst((h[0]+.5)*CS,(h[1]+.5)*CS);S.T.push({x:(h[0]+.5)*CS,y:(h[1]+.5)*CS,t:1,s:'+10',z:20});S.sh=3;place();if(S.n%5===0&&!S.B)spawnB()}};
+   if(eat){S.sc+=10;setSc(S.sc);S.n++;setAp(S.n%5);SFX.eat();navigator.vibrate&&navigator.vibrate(15);burst((h[0]+.5)*CS,(h[1]+.5)*CS);S.T.push({x:(h[0]+.5)*CS,y:(h[1]+.5)*CS,t:1,s:'+10',z:20});S.sh=3;place();if(S.n%5===0&&!S.B)spawnB()}};
   const key=e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]}[e.key];if(m){go(m);e.preventDefault()}};
-  let tx=0,ty=0;const ts=e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},te=e=>{const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;Math.abs(dx)>Math.abs(dy)?go([dx>0?1:-1,0]):go([0,dy>0?1:-1])};
-  window.addEventListener('keydown',key);c.addEventListener('touchstart',ts,{passive:true});c.addEventListener('touchend',te);
-  const t=setInterval(tick,spd);let raf;
+  let tx=0,ty=0;const ts=e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},te=e=>{const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;Math.abs(dx)>Math.abs(dy)?go([dx>0?1:-1,0]):go([0,dy>0?1:-1]);tx=t.clientX;ty=t.clientY};
+  window.addEventListener('keydown',key);c.addEventListener('touchstart',ts,{passive:true});c.addEventListener('touchend',te);c.addEventListener('touchmove',te,{passive:true});
+  let raf,last=performance.now();
   const drawBonus=now=>{const B=S.B,left=Math.max(0,1-(now-B.t0)/BT),bx=(B.x+BS/2)*CS,by=(B.y+BS/2)*CS,r=CS*BS*.42,pl=1+.05*Math.sin(now/150),low=left<.3;
    x.save();x.translate(bx,by);x.scale(pl,pl);
    let g=x.createRadialGradient(0,0,r*.5,0,0,r*2);g.addColorStop(0,'rgba(255,220,80,'+(.45+.15*Math.sin(now/120))+')');g.addColorStop(1,'rgba(255,220,80,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,r*2,0,7);x.fill();
@@ -110,7 +111,9 @@ function SnakeGame({lv,onEnd,pr}){
    x.font='800 '+r*.2+'px system-ui,sans-serif';x.fillStyle='#5a3300';x.fillText('BONUS',0,r*.55);
    x.lineWidth=9;x.lineCap='round';x.strokeStyle=low&&Math.floor(now/160)%2?'#ff3b3b':'#ffffff';x.beginPath();x.arc(0,0,r+14,-Math.PI/2,-Math.PI/2+Math.PI*2*left);x.stroke();
    x.restore()};
-  const draw=()=>{const now=performance.now(),pr=S.dead?1:Math.min(1,(now-S.t0)/spd);
+  const draw=()=>{const now=performance.now(),dt=now-last,k=PVT.paused?0:Math.min(3,dt/16.7);last=now;
+   if(PVT.paused){S.t0+=dt;S.fs+=dt;if(S.B)S.B.t0+=dt}else{if(now-S.t0>spd*3)S.t0=now-spd;while(!S.dead&&now-S.t0>=spd){S.t0+=spd;tick()}}
+   const pr=S.dead?1:Math.max(0,Math.min(1,(now-S.t0)/spd));
    if(S.B&&now-S.B.t0>BT){S.B=null;setBn(0)}
    x.setTransform(SC,0,0,SC,0,0);x.clearRect(0,0,W,H);
    if(S.sh>.2){x.translate((Math.random()-.5)*S.sh,(Math.random()-.5)*S.sh);S.sh*=.88}
@@ -119,16 +122,16 @@ function SnakeGame({lv,onEnd,pr}){
    const pop=Math.min(1,(now-S.fs)/260),fx=(S.f[0]+.5)*CS,fy=(S.f[1]+.5)*CS;drawApple(x,fx,fy,14.5,now,.3+.7*(1-Math.pow(1-pop,3)));
    const pts=S.s.map((p,k)=>{const o=(!S.prev||!S.prev[k])?p:S.prev[k],j=Math.hypot(p[0]-o[0],p[1]-o[1])>1.6;const a=j?p:o;return[(a[0]+(p[0]-a[0])*pr+.5)*CS,(a[1]+(p[1]-a[1])*pr+.5)*CS]});
    drawSnake(x,pts,R,now);
-   S.P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.l-=.03;if(p.l>0){x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}});x.globalAlpha=1;S.P=S.P.filter(p=>p.l>0);
-   S.T.forEach(p=>{p.y-=.7;p.t-=.025;x.globalAlpha=Math.max(0,Math.min(1,p.t));x.fillStyle='#fff';x.strokeStyle='#0b2a0f';x.lineWidth=p.z/6;x.font='900 '+p.z+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='alphabetic';x.strokeText(p.s,p.x,p.y-14);x.fillText(p.s,p.x,p.y-14)});x.globalAlpha=1;S.T=S.T.filter(p=>p.t>0);
+   S.P.forEach(p=>{p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.12*k;p.l-=.03*k;if(p.l>0){x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}});x.globalAlpha=1;S.P=S.P.filter(p=>p.l>0);
+   S.T.forEach(p=>{p.y-=.7*k;p.t-=.025*k;x.globalAlpha=Math.max(0,Math.min(1,p.t));x.fillStyle='#fff';x.strokeStyle='#0b2a0f';x.lineWidth=p.z/6;x.font='900 '+p.z+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='alphabetic';x.strokeText(p.s,p.x,p.y-14);x.fillText(p.s,p.x,p.y-14)});x.globalAlpha=1;S.T=S.T.filter(p=>p.t>0);
    if(S.dead){S.fl=Math.min(.45,S.fl+.03);x.fillStyle='rgba(200,20,20,'+S.fl+')';x.fillRect(0,0,W,H)}
    raf=requestAnimationFrame(draw)};
   raf=requestAnimationFrame(draw);
-  return()=>{clearInterval(t);cancelAnimationFrame(raf);window.removeEventListener('keydown',key);c.removeEventListener('touchstart',ts);c.removeEventListener('touchend',te)}},[]);
+  return()=>{cancelAnimationFrame(raf);window.removeEventListener('keydown',key);c.removeEventListener('touchstart',ts);c.removeEventListener('touchend',te);c.removeEventListener('touchmove',te)}},[]);
  return html`<div ref=${box} style=${{position:'absolute',inset:0,overflow:'hidden',background:'#2c6b2a'}}>
  <canvas ref=${cv} class="skc" style=${{width:'100%',height:'100%',touchAction:'none',display:'block',objectFit:'contain'}}></canvas>
  <div class="skhud"><div class="skh"><small>SCORE</small><b>${sc}</b></div><div class=${'skh'+(bn?' hot':'')}><small>🍎 BONUS</small><b>${bn?'GRAB IT!':ap+' / 5'}</b></div><div class="skh"><small>MODE</small><b>WALLS OPEN</b></div></div>
- <div class="skpad"><span></span><button onClick=${()=>go([0,-1])}>▲</button><span></span><button onClick=${()=>go([-1,0])}>◀</button><button onClick=${()=>go([0,1])}>▼</button><button onClick=${()=>go([1,0])}>▶</button></div></div>`;
+ <div class="skpad"><span></span><button onPointerDown=${()=>go([0,-1])}>▲</button><span></span><button onPointerDown=${()=>go([-1,0])}>◀</button><button onPointerDown=${()=>go([0,1])}>▼</button><button onPointerDown=${()=>go([1,0])}>▶</button></div></div>`;
 }
 
 function Snake(p){const[k,setK]=useState(0),box=useRef(),pr=useRef({v:0}).current;

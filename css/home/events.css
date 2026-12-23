@@ -28,3 +28,26 @@ body .hero2{padding-bottom:clamp(18px,4vw,64px)}
 .xgi{position:absolute;top:-44px;font-size:36px;cursor:pointer;user-select:none;animation:xgFall var(--d) linear forwards}
 @keyframes xgFall{to{transform:translateY(280px) rotate(40deg)}}
 @media(max-width:700px){body .hero2 .xtree{width:min(58vw,250px);margin:0 auto calc(-1*clamp(18px,4vw,64px))}.xmc-b{min-width:56px}}
+
+.xev{border:1px solid rgba(255,217,138,.45);box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.xdr{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -5px 8px rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.3)}
+.xdr:not(.lock):not(.opened):active{transform:scale(.92)}
+.xdr.opened{animation:xOpen .45s ease}
+@keyframes xOpen{from{transform:rotateY(90deg) scale(1.15)}}
+.xstar{position:absolute;top:0;right:2px;z-index:3;font:normal 11px system-ui}
+.xbar{height:8px;margin:12px 0 8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.xbar i{display:block;height:100%;background:linear-gradient(90deg,#ee4560,#ffd98a);transition:width .5s}
+.xch{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.xch button{display:flex;flex-direction:column;align-items:center;min-width:0;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,217,138,.3);color:#ffe9b8;opacity:.65}
+.xch button span{font-size:22px}.xch small{font-size:9px}
+.xch button.ready{opacity:1;border-color:#ffd98a;animation:xWig 1.2s ease-in-out infinite}
+.xch button.got{opacity:1}
+.xsb:not(:disabled){animation:xWig 2.4s ease-in-out infinite}
+@keyframes xWig{0%,70%,100%{rotate:0deg}78%{rotate:-7deg}86%{rotate:7deg}}
+.xgr{user-select:none;-webkit-user-select:none;touch-action:none}
+.xgr.xgi0{touch-action:auto}
+.xgi{padding:6px;line-height:1;touch-action:none;-webkit-tap-highlight-color:transparent}
+.xgi.gold{filter:drop-shadow(0 0 10px #ffd54a)}
+.xpop{position:absolute;pointer-events:none;font:900 22px system-ui;font-style:normal;color:#ffe27a;text-shadow:0 2px 4px #000;animation:xPop .7s ease-out forwards}
+.xpop.bad{color:#ff6b6b}
+@keyframes xPop{from{transform:translate(-50%,-50%)}to{transform:translate(-50%,-180%);opacity:0}}

@@ -16,7 +16,7 @@ const GAMES=[
  {id:'stroop',name:'Color Trick',ic:'🎨',d:'Does the word match its color?'},
  {id:'breakout',name:'Brick Breaker',ic:'🧱',d:'6 levels, power-ups, combos & lives'},
  {id:'g2048',name:'2048 Merge',ic:'🔢',d:'Slide and merge tiles to build the biggest number'},
- {id:'wordle',name:'Word Guess',ic:'🔤',d:'Guess the hidden 5-letter word'},
+ {id:'chess',name:'Chess',ic:'♛',d:'Legend chess: beat the computer or play a friend'},
  {id:'mines',name:'Minesweeper',ic:'💣',d:'Clear the field without hitting a mine'},
  {id:'fruit',name:'Fruit Slash',ic:'🍉',d:'Swipe or use arrow keys to slice fruits, dodge the bombs'}];
 const LV={easy:{l:'Easy 😊',m:1},medium:{l:'Medium 😎',m:2},hard:{l:'Hard 🔥',m:3},legend:{l:'Legend 👑',m:4}};

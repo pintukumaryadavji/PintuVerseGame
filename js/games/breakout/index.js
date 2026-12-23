@@ -107,7 +107,7 @@ function Breakout({lv,onEnd}){
    for(const b of G.balls){const g3=x.createRadialGradient(b.x-3,b.y-3,1,b.x,b.y,BR);if(G.pu.F>0){g3.addColorStop(0,'#fff6d0');g3.addColorStop(1,'#ff8a2a')}else{g3.addColorStop(0,'#fff');g3.addColorStop(1,'#cfc4ff')}x.fillStyle=g3;x.beginPath();x.arc(b.x,b.y,BR,0,TAU);x.fill()}
    for(const p of G.pops){x.globalAlpha=Math.max(0,Math.min(1,p.l*1.6));txt(p.t,p.x,p.y,19,p.col,'center',4)}x.globalAlpha=1;
    txt('SCORE '+G.sc,24,50,30,'#fff');txt('BEST '+Math.max(BEST,G.sc),26,72,14,'#ffe9a8','left',4);
-   txt('LEVEL '+(Math.min(G.lvl,NL-1)+1)+' / '+NL,W/2,44,20,'#d9ceff','center',5);
+   txt('LEVEL '+(Math.min(G.lvl,NL-1)+1)+' / '+NL,W/2,W<500?78:44,W<500?16:20,'#d9ceff','center',5);
    txt('♥'.repeat(Math.max(0,G.lives)),W-24,50,26,'#ff5a68','right',5);
    {let yy=90,xx=26;for(const k in G.pu){if(G.pu[k]<=0)continue;const cc=PUC[k],mx={W:12,S:10,F:8,L:10}[k];x.fillStyle='rgba(0,0,0,.5)';rr(x,xx,yy-8,64,12,6);x.fill();x.fillStyle=cc[0];rr(x,xx,yy-8,Math.max(6,64*G.pu[k]/mx),12,6);x.fill();txt(k,xx+32,yy+2,11,'#fff','center',3);xx+=72}}
    if(G.combo>=4){const m=mult(),pu=1+.06*Math.sin(G.tm*14);x.save();x.translate(W/2,74);x.scale(pu,pu);txt('COMBO x'+m,0,0,18,m>=4?'#ff9a4a':'#ffe08a','center',5);x.restore()}

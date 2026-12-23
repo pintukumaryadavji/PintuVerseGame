@@ -13,3 +13,9 @@ body:has(.fs) .xfrost{display:none}
 .xmm{translate:calc(var(--mx,0)*8px) calc(var(--my,0)*4px)}
 @media(max-width:700px){.xfrost{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.xsh{display:none}.xmf{transition:none}}
+
+/* Game cards: no white snow strip on top; soft gold premium finish */
+body .card.game::after{display:none!important}
+body .card.game{border:1.5px solid transparent!important;border-radius:20px!important;background:linear-gradient(165deg,#1a1f36,#0b0e1c 70%) padding-box,linear-gradient(160deg,#ffe29a,#8a6a24 35%,#ffffff1f 60%,#c99a35) border-box!important;box-shadow:0 12px 26px #0009,inset 0 1px 0 #ffffff1f!important;transition:transform .2s,box-shadow .2s}
+body .card.game .art{box-shadow:0 0 0 1px #d9b45b66,0 6px 16px #0008}
+@media (hover:hover){body .card.game:hover{transform:translateY(-5px);box-shadow:0 18px 34px #000b,0 0 22px #d9b45b55!important}}
