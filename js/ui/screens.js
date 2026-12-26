@@ -26,15 +26,15 @@ function XmasPlay({paused,lite}){
  useEffect(()=>{if(lite)return;let al=1;const tm=[],T=(fn,ms)=>{tm.push(setTimeout(()=>{if(al)fn()},ms))};
   const drop=()=>{const id=++pr.current.id;setGf(a=>a.length>5?a:[...a,{id,x:8+Math.random()*78,d:7+Math.random()*3,k:Math.random()*5|0,v:'RNP'[Math.random()*3|0]}]);T(()=>setGf(a=>a.filter(g=>g.id!==id)),11000)};
   const bn=(i,t,s)=>{setBan({i,t,s,k:Math.random()});T(()=>setBan(null),4200)};
-  const storm=()=>{bn('🍬','Candy Storm!','Candies are raining. Tap them for coins!');setSt(1);for(let i=0;i<5;i++)T(drop,1200+i*2400);T(()=>setSt(0),13000)};
-  const sleigh=()=>{bn('🎅','Santa is flying over!','Tap the sleigh for +50 coins');setSl(Math.random()+.1);T(()=>setSl(0),10500)};
-  const sweet=()=>{bn('🍭','Sweet drop','Catch the candy before it falls');drop()};
+  const storm=()=>{bn('🎆','Sparkle Storm!','New Year sparkles are raining. Tap them for coins!');setSt(1);for(let i=0;i<5;i++)T(drop,1200+i*2400);T(()=>setSt(0),13000)};
+  const sleigh=()=>{bn('🚀','New Year Rocket!','Tap the rocket for +50 coins');setSl(Math.random()+.1);T(()=>setSl(0),10500)};
+  const sweet=()=>{bn('✨','Sparkle Drop','Catch the sparkle before it falls');drop()};
   const star=()=>{bn('⭐','Shooting star!','Tap it fast for +30 coins');setSh(Math.random()+.1);T(()=>setSh(0),1900)};
   const run=()=>{const r=Math.random();r<.4?sweet():r<.62?storm():r<.82?sleigh():star()};
   const loop=()=>T(()=>{if(!pr.current.paused&&!pr.current.off)run();loop()},20000+Math.random()*12000);
     T(()=>setIntro(false),3600);T(()=>{if(!pr.current.paused&&!pr.current.off)sweet()},8000);loop();return()=>{al=0;tm.forEach(clearTimeout)}},[]);
  const pay=(amt,e)=>{const r=box.current.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;XM_BONUS.v+=amt;setGot(g=>g+amt);xmDing();pr.current.burst&&pr.current.burst(X,Y);const id=++pr.current.id;setFl(a=>[...a,{id,amt,x:X,y:Y}]);setTimeout(()=>setFl(a=>a.filter(f=>f.id!==id)),1500);
-  const n=++pr.current.n;setCnt(n);if(n%5===0)setTimeout(()=>{XM_BONUS.v+=100;setGot(g=>g+100);xmDing();const B=pr.current.burst;if(B)[[.3,.3],[.7,.25],[.5,.45]].forEach(([a,b2],i)=>setTimeout(()=>B(r.width*a,r.height*b2,70,1),i*260));setBan({i:'🎅',t:'Santa’s Mega Bonus!',s:'+100 coins for 5 candy pickups',k:Math.random()});setTimeout(()=>setBan(null),4200)},350)};
+  const n=++pr.current.n;setCnt(n);if(n%5===0)setTimeout(()=>{XM_BONUS.v+=100;setGot(g=>g+100);xmDing();const B=pr.current.burst;if(B)[[.3,.3],[.7,.25],[.5,.45]].forEach(([a,b2],i)=>setTimeout(()=>B(r.width*a,r.height*b2,70,1),i*260));setBan({i:'🎉',t:'Midnight Mega Bonus!',s:'+100 coins for 5 sparkle pickups',k:Math.random()});setTimeout(()=>setBan(null),4200)},350)};
  const tap=(e,fn)=>{e.stopPropagation();e.preventDefault();fn()};
   return html`<div class=${'xmp'+(off?' off':'')+(lite?' lite':'')} ref=${box} style=${{'--by':by+'px'}} aria-hidden="true">
   <div dangerouslySetInnerHTML=${{__html:XM_DEFS}} style=${{position:'absolute',width:0,height:0}}></div>
@@ -44,9 +44,9 @@ function XmasPlay({paused,lite}){
   ${!lite&&!off&&sl?html`<div key=${sl} class="xmp-sl" onPointerDown=${e=>tap(e,()=>{setSl(0);pay(50,e)})} dangerouslySetInnerHTML=${{__html:XM_SLEIGH}}></div>`:null}
   ${!lite&&!off&&sh?html`<div key=${sh} class="xmp-sh" onPointerDown=${e=>tap(e,()=>{setSh(0);pay(30,e)})}><i></i></div>`:null}
   ${fl.map(f=>html`<div key=${f.id} class="xmp-fl" style=${{left:f.x,top:f.y}}>+${f.amt}</div>`)}
-  ${!lite&&!off&&intro&&!paused?html`<div class="xmp-intro"><div class="xi1">Merry Christmas</div><div class="xi2">Christmas Event is ON · catch candies for bonus coins</div></div>`:null}
+  ${!lite&&!off&&intro&&!paused?html`<div class="xmp-intro"><div class="xi1">Happy New Year</div><div class="xi2">New Year Event is ON · catch sparkles for bonus coins</div></div>`:null}
   ${ban&&!off?html`<div key=${ban.k} class="xmp-ban"><b>${ban.i} ${ban.t}</b><span>${ban.s}</span></div>`:null}
-  ${lite?null:html`<div class="xmp-hud"><button type="button" class="xmp-tg" title="Christmas theme on/off" onPointerDown=${e=>tap(e,()=>{XM_OFF.v=!off;setOff(!off)})}>${off?'🎄 Off':'🎄 On'}</button>${off?null:html`<span>🍬 <b>+${got}</b></span><span class="xmp-dots">${[0,1,2,3,4].map(i=>html`<i key=${i} class=${i<cnt%5?'on':''}></i>`)}</span>`}</div>`}</div>`}
+  ${lite?null:html`<div class="xmp-hud"><button type="button" class="xmp-tg" title="New Year theme on/off" onPointerDown=${e=>tap(e,()=>{XM_OFF.v=!off;setOff(!off)})}>${off?'🎆 Off':'🎆 On'}</button>${off?null:html`<span>✨ <b>+${got}</b></span><span class="xmp-dots">${[0,1,2,3,4].map(i=>html`<i key=${i} class=${i<cnt%5?'on':''}></i>`)}</span>`}</div>`}</div>`}
 function GameShell({g,lv,chm,me,howOn,Play,onEnd,onExit:onExit0,onRestart}){
  const onExit=()=>{exitFS();onExit0()},[paused,setPaused]=useState(false),[how,setHow]=useState(howOn&&g.id!=='rival'),HT=Math.min(15,Math.max(5,Math.ceil((HOW[g.id]||'').length/60))),[hl,setHl]=useState(HT),[snd,setSnd]=useState(SFX.on),[score,setScore]=useState(null),[tl,setTl]=useState(null),[el,setEl]=useState(0),[k,setK]=useState(1);
  const stage=useRef(),inner=useRef(),cv=React.useMemo(()=>({sc:setScore,tm:setTl,name:me.dn||me.name||'Player'}),[]);
@@ -73,7 +73,7 @@ function Over({res,me,onAgain,onLevel,onHome:oh0}){
  useEffect(()=>{WON.v=false;win?SFX.win():SFX.over()},[]);
  return html`<div class="fs fsover" onClickCapture=${sfxClick}><${XmasPlay} lite=${1}/>${win&&html`<${Confetti}/>`}<button class="fsx abs" aria-label="Exit" onClick=${onHome}>✕</button>
  <div class="fsbox"><h2>${res.newBest?'New Best Score!':win?'You Win!':'Game Over'}</h2><div class="gscore">${res.pts}</div><div class="mute">${gname(res.game)} · ${LV[res.lv].l}</div>
- <div style=${{margin:'14px 0'}}><div class="orow"><span>Score</span><b>${res.pts}</b></div><div class="orow"><span>Best Score</span><b>${best}</b></div><div class="orow"><span>Coins Earned</span><b style=${{color:'#facc15'}}>+${earned}</b></div>${XM_BONUS.last>0&&html`<div class="orow"><span>🎁 Christmas gifts (included)</span><b style=${{color:'#facc15'}}>+${XM_BONUS.last}</b></div>`}</div>
+ <div style=${{margin:'14px 0'}}><div class="orow"><span>Score</span><b>${res.pts}</b></div><div class="orow"><span>Best Score</span><b>${best}</b></div><div class="orow"><span>Coins Earned</span><b style=${{color:'#facc15'}}>+${earned}</b></div>${XM_BONUS.last>0&&html`<div class="orow"><span>🎆 New Year bonus (included)</span><b style=${{color:'#facc15'}}>+${XM_BONUS.last}</b></div>`}</div>
  <div class="hsl"><h4>🏆 Highest score · all games</h4><div class="hsg">${GAMES.map(x=>({x,v:x.id===res.game?best:(me.best?.[x.id]||0)})).sort((p,q)=>(q.x.id===res.game)-(p.x.id===res.game)||q.v-p.v).map(({x,v})=>{return html`<div key=${x.id} class=${'hsr'+(x.id===res.game?' cur':'')}><span>${x.ic} ${x.name}</span><b>${v||'–'}</b></div>`})}</div></div>
  ${res.chWin&&html`<p><b>Daily challenge complete! +100 coins</b></p>`}${res.duelWin&&html`<p><b>You beat ${res.duel.n}! +50 coins</b></p>`}${res.lvUp&&html`<p><b>Level Up! You are now Level ${res.lvUp}</b></p>`}
  <div class="stack"><button class="pri" onClick=${onAgain}>Play Again</button><button onClick=${onLevel}>Change level</button><button onClick=${onHome}>Home</button></div></div></div>`}

@@ -1,23 +1,19 @@
-#fsx{--nxi:url(../../images/art/9fe0d62c.webp);background:#120805}
-#fsx::before{display:block;content:"";position:absolute;inset:-6%;z-index:0;pointer-events:none;opacity:1;background:var(--nxi) center/cover;filter:blur(22px) brightness(.55) saturate(1.15)}
+#fsx{--nxi:url(../../images/art/newyear-intro.jpg);background:#05081a}
+#fsx::before{display:block;content:"";position:absolute;inset:-6%;z-index:0;pointer-events:none;opacity:1;background:var(--nxi) center/cover;filter:blur(22px) brightness(.5) saturate(1.2)}
 #fsx .nxbg>*:not(#nxsn){display:none!important}
 #fsx #nxsn{z-index:6}
 #fsx .nxc{--sw:max(100vw,177.78vh);position:absolute;left:50%;top:50%;z-index:5;display:block;margin:0;padding:0;gap:0;width:var(--sw);height:calc(var(--sw)*.5625);transform:translate(-50%,-50%);background:var(--nxi) center/100% 100% no-repeat;font-size:calc(var(--sw)/100)}
 @media(max-aspect-ratio:6/5){#fsx .nxc{--sw:143vw}}
 #fsx .nxp,#fsx .nxh,#fsx .nxy,#fsx .nxd{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;animation:none}
-#fsx .nxg{position:absolute;left:36.9%;top:76.8%;width:26.2%;height:10.4%;min-height:0;margin:0;display:block}
-#fsx .nxg #fsgo{position:absolute;inset:0;width:100%;height:100%;padding:0;font-size:0;color:transparent;background:transparent;border:0;border-radius:99px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;cursor:pointer}
+#fsx .nxg{position:absolute;left:35%;top:77%;width:30%;height:10.5%;min-height:0;margin:0;display:flex;align-items:center;justify-content:center}
+#fsx .nxg #fsgo{position:relative;width:100%;height:100%;padding:0 16px;display:flex;align-items:center;justify-content:center;font:700 clamp(12px,1.7em,24px) Cinzel,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#fff7d6;background:linear-gradient(180deg,rgba(255,215,120,.28),rgba(130,85,12,.68));border:2px solid rgba(255,225,150,.92);border-radius:99px;box-shadow:0 0 28px rgba(255,200,90,.5),inset 0 1px 0 rgba(255,255,255,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;white-space:nowrap}
 #fsx .nxg #fsgo::before{border:2px solid rgba(255,225,150,.85);box-shadow:0 0 18px rgba(255,200,110,.6)}
-#fsx .nxg #fsgo:hover{background:rgba(255,235,170,.1)}
+#fsx .nxg #fsgo:hover{background:linear-gradient(180deg,rgba(255,225,140,.42),rgba(160,104,16,.82))}
 #fsx .nxg #fsgo:focus-visible{outline:2px solid #fff;outline-offset:4px}
-#fsx .ldr{position:absolute;left:12%;right:12%;top:128%;width:auto;height:max(3px,.28em)}
-#fsx .tap{position:absolute;left:-30%;right:-30%;top:150%;text-align:center;font:600 max(11px,1.25em) Cinzel,Georgia,serif;letter-spacing:.14em;color:#f6dcae;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+#fsx .ldr{position:absolute;left:12%;right:12%;top:118%;width:auto;height:max(3px,.28em)}
+#fsx .tap{position:absolute;left:-30%;right:-30%;top:138%;text-align:center;font:600 max(11px,1.15em) Cinzel,Georgia,serif;letter-spacing:.14em;color:#f6dcae;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 #fsx #fsh{position:absolute;left:5%;right:5%;top:93%;font-size:max(11px,1.1em);color:#ffe3b8!important;text-shadow:0 1px 6px #000}
-.nxfx{position:absolute;pointer-events:none;border-radius:50%}
-.nxfx.fire{left:80%;top:48%;width:19%;height:36%;background:radial-gradient(ellipse at 50% 70%,rgba(255,150,40,.55),rgba(255,90,20,.18) 50%,transparent 72%);mix-blend-mode:screen;animation:nxFl 1.1s ease-in-out infinite alternate}
-.nxfx.cndl{width:6%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,200,110,.6),transparent 68%);mix-blend-mode:screen;animation:nxFl 1.7s ease-in-out infinite alternate}
-.nxfx.c1{left:3.2%;top:60%}.nxfx.c2{left:81.4%;top:10.5%;animation-delay:-.8s}
-.nxfx.lamp{left:15%;top:28%;width:8%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,205,120,.5),transparent 68%);mix-blend-mode:screen;animation:nxFl 3s ease-in-out infinite alternate}
-.nxfx.sp{width:calc(1.5% * var(--z));aspect-ratio:1;margin:-.7% 0 0 -.7%;background:radial-gradient(circle,#fff 0 16%,rgba(255,225,150,.85) 32%,transparent 70%);animation:nxTw 1.6s var(--d) ease-in-out infinite alternate}
+.nxfx{position:absolute;pointer-events:none;border-radius:50%;display:none}
+.nxfx.sp{display:block;width:calc(1.3% * var(--z));aspect-ratio:1;margin:-.65% 0 0 -.65%;background:radial-gradient(circle,#fff 0 16%,rgba(255,225,150,.85) 32%,transparent 70%);animation:nxTw 1.6s var(--d) ease-in-out infinite alternate}
 @keyframes nxFl{0%{opacity:.55;transform:scale(.94)}35%{opacity:1;transform:scale(1.04)}60%{opacity:.7}100%{opacity:.95;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.nxfx{animation:none}}

@@ -1,6 +1,6 @@
 # 🎮 PintuVerse
 
-A browser-based game hub by **Pintu Kumar**: 15 games, one player profile, coins, XP, daily rewards and a leaderboard, with a Christmas theme.
+A browser-based game hub by **Pintu Kumar**: 15 games, one player profile, coins, XP, daily rewards and a leaderboard, with a New Year theme.
 
 **Live demo:** https://pintuversegame.vercel.app
 
@@ -33,7 +33,7 @@ Difficulty levels: Easy, Medium, Hard and Legend.
 - Daily reward streak, lucky spin wheel and daily quests
 - Leaderboard (overall, coins and per game)
 - Player profile with avatars, banners and play history
-- Christmas intro, animated scenery and seasonal mini-event
+- New Year intro, animated scenery and seasonal mini-event
 - Responsive layout for mobile and desktop
 - Optional Firebase backend, including online Tic-Tac-Toe
 
@@ -70,7 +70,7 @@ PintuVerseGame/
     ├── core/           # Game catalog, storage, audio, helpers
     ├── games/          # One folder per game
     ├── ui/             # Screens, profile, leaderboard, login
-    ├── features/       # Rewards, Christmas event, login helpers
+    ├── features/       # Rewards, New Year event, login helpers
     ├── services/       # Firebase setup
     ├── effects/        # Snow, parallax and other visuals
     ├── intro/          # Intro overlay

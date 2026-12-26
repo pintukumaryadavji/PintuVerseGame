@@ -1,2 +1,2 @@
 /* PintuVerse - Intro: seasonal greeting */
-(()=>{const e=document.getElementById('fsxc'),d=new Date(),m=d.getMonth(),n=d.getDate();let t='Season of sweet wins';if(m===11)t=n<25?(25-n===1?'Christmas Eve · 1 day to go':(25-n)+' days to Christmas'):n===25?'Merry Christmas':'Happy Holidays';else if(m===0&&n<=5)t='Happy New Year';e.textContent=t})();
+(()=>{const e=document.getElementById('fsxc'),d=new Date(),y=d.getFullYear(),m=d.getMonth(),n=d.getDate();let t='Cheers to New Year '+(m===11?y+1:y);if(m===11){const k=Math.ceil((new Date(y+1,0,1)-new Date(y,m,n))/864e5);t=k===1?"New Year's Eve · 1 day to "+(y+1):k+' days to New Year '+(y+1)}else if(m===0&&n<=15)t='Happy New Year '+y+'!';if(e)e.textContent=t})();

@@ -27,7 +27,7 @@ function LoginScreen({nm,setNm,doLogin,rows,remote}){
   if(!st){try{localStorage.setItem(PIN_K(exist),pinHash(exist,pin))}catch(e){}}
   setFl({n:0,until:0});doLogin(exist,'login')};
  const enter=e=>{if(e.key==='Enter')submit('login')};
- return html`<div class=${'lgx'+(xm?' xm':'')}>${xm?html`<${XDecor}/>`:html`<${Candy}/>`}<div class="lgbox"><div class="lgmas">${xm?'🎄🎮🎅':'🎮'}</div><div class="logo">${xm?[...'PintuVerse'].map((c,i)=>html`<span key=${i} style=${{color:XC[i]}}>${c}</span>`):'PintuVerse'}<br/><small>${xm?'🎄 PINTU KUMAR GAMING HUB 🎄':'🍭 PINTU KUMAR GAMING HUB 🍭'}</small></div>${xm&&html`<div class="xbn">🎅 ${xm.msg} 🎄</div>`}
+ return html`<div class=${'lgx'+(xm?' xm':'')}>${xm?html`<${XDecor}/>`:html`<${Candy}/>`}<div class="lgbox"><div class="lgmas">${xm?'🎆🎮🥂':'🎮'}</div><div class="logo">${xm?[...'PintuVerse'].map((c,i)=>html`<span key=${i} style=${{color:XC[i]}}>${c}</span>`):'PintuVerse'}<br/><small>${xm?'🎆 PINTU KUMAR GAMING HUB 🎆':'🍭 PINTU KUMAR GAMING HUB 🍭'}</small></div>${xm&&html`<div class="xbn">🎉 ${xm.msg} 🎆</div>`}
   <p class="lgh">Enter Your Name</p>
   <input class="lgin" type="text" value=${nm} onChange=${e=>{setNm(e.target.value);setErr('')}} onKeyDown=${enter} placeholder="Enter Your Name" maxLength="24" autoComplete="off"/>
   <input class="lgin" type="password" inputMode="numeric" pattern="[0-9]*" value=${pin} onChange=${e=>{setPin(e.target.value.replace(/\D/g,'').slice(0,4));setErr('')}} onKeyDown=${enter} placeholder="4-digit PIN" maxLength="4" autoComplete="off" aria-label="4-digit PIN"/>

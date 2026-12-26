@@ -5,7 +5,7 @@ function HomeBanner({onPlay}){
  const[n,setN]=React.useState(()=>{try{return (Number(localStorage.getItem('pv_banner'))|0)%BANNERS||0}catch(e){return 0}});
  const[open,setOpen]=React.useState(false);
  const choose=v=>{setOpen(false);setN(v);try{localStorage.setItem('pv_banner',v)}catch(e){}};
- return html`<section class=${'hero2 xban'+(n?' xb'+n:'')} aria-label="PintuVerse - Game Hub by Pintu Kumar"><button type="button" class="xswap" onClick=${()=>setOpen(!open)} title="Theme badlo" aria-label="Theme badlo" aria-expanded=${open}>🎨</button>${open&&html`<div class="xpick">${['🎄','🐉','🍭','👑','⚓','🌌','✨','🔔','🎮'].map((e,i)=>html`<button type="button" key=${i} class=${i===n?'on':''} aria-label=${'Theme '+(i+1)} onClick=${()=>choose(i)}>${e}</button>`)}</div>`}<button class="pri glow xplay" onClick=${onPlay}>▶ Play Now</button></section>`;
+ return html`<section class=${'hero2 xban'+(n?' xb'+n:'')} aria-label="PintuVerse - Game Hub by Pintu Kumar"><button type="button" class="xswap" onClick=${()=>setOpen(!open)} title="Theme badlo" aria-label="Theme badlo" aria-expanded=${open}>🎨</button>${open&&html`<div class="xpick">${['🎆','🐉','🍭','👑','⚓','🌌','✨','🔔','🎮'].map((e,i)=>html`<button type="button" key=${i} class=${i===n?'on':''} aria-label=${'Theme '+(i+1)} onClick=${()=>choose(i)}>${e}</button>`)}</div>`}<button class="pri glow xplay" onClick=${onPlay}>▶ Play Now</button></section>`;
 }
 
 function App(){

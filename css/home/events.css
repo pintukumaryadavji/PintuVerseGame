@@ -2,12 +2,12 @@ body .hero2 .xtree{flex:0 0 auto;align-self:flex-end;width:clamp(190px,25vw,330p
 body .hero2 .xtree svg{width:100%;display:block}
 body .hero2{padding-bottom:clamp(18px,4vw,64px)}
 .xmev{display:grid;align-items:start;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:6px}
-.xmban{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:18px;border:1px solid rgba(255,217,138,.55);background:repeating-linear-gradient(45deg,rgba(208,33,59,.3) 0 16px,rgba(10,32,23,.7) 16px 32px);box-shadow:0 10px 34px rgba(0,0,0,.4)}
+.xmban{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:18px;border:1px solid rgba(255,217,138,.6);background:linear-gradient(135deg,rgba(45,28,96,.78),rgba(14,20,58,.86) 55%,rgba(120,30,90,.55));box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 28px rgba(255,210,110,.12)}
 .xmban h3,.xev h3{margin:0;font-family:Cinzel,Georgia,serif;color:#ffe9b8}
-.xlive{font:700 10px system-ui;letter-spacing:.12em;padding:3px 7px;border-radius:99px;background:#ee4560;color:#fff;vertical-align:middle;animation:nxTw 1s ease-in-out infinite alternate}
+.xlive{font:700 10px system-ui;letter-spacing:.12em;padding:3px 7px;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;vertical-align:middle;animation:nxTw 1s ease-in-out infinite alternate}
 .xmc{display:flex;gap:10px;align-items:center}.xmc-m{font:700 22px Cinzel,Georgia,serif;color:#ffe9b8}
-.xmc-b{min-width:64px;padding:8px 10px;border-radius:12px;text-align:center;background:linear-gradient(180deg,#d0213b,#8c1229);border:1px solid #ffd98a;box-shadow:0 4px 0 #5e0a19}
-.xmc-b b{display:block;font:700 26px/1.1 Cinzel,Georgia,serif;font-variant-numeric:tabular-nums}.xmc-b small{font-size:10px;letter-spacing:.15em;color:#ffe3a8}
+.xmc-b{min-width:64px;padding:8px 10px;border-radius:12px;text-align:center;background:linear-gradient(180deg,#3b2d8a,#1b174d);border:1px solid #ffd98a;box-shadow:0 4px 0 #100c30,0 0 14px rgba(255,210,110,.18)}
+.xmc-b b{display:block;font:700 26px/1.1 Cinzel,Georgia,serif;font-variant-numeric:tabular-nums;color:#fff4d0}.xmc-b small{font-size:10px;letter-spacing:.15em;color:#ffd98a}
 .xeh{display:flex;gap:12px;align-items:center;margin-bottom:12px}.xei{font-size:34px;filter:drop-shadow(0 0 10px rgba(255,210,120,.5))}
 .xad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .xdr{position:relative;aspect-ratio:1;padding:0;border-radius:10px;overflow:hidden;color:#fff;border:1px solid rgba(255,255,255,.35);background:linear-gradient(135deg,var(--c1),var(--c2));transition:transform .18s}
@@ -23,7 +23,7 @@ body .hero2{padding-bottom:clamp(18px,4vw,64px)}
 .xsb:not(:disabled):hover{transform:translateY(-6px) rotate(-4deg)}.xsb:disabled{opacity:1;cursor:default}
 .xsb.won{border-color:#ffd98a;box-shadow:0 0 26px rgba(255,200,110,.6);background:rgba(255,217,138,.18)}.xsv{font:700 24px Cinzel,Georgia,serif;color:#ffe9b8}
 .xgs{display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px}
-.xgr{position:relative;height:210px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(8,20,40,.55),rgba(20,60,50,.5));border:1px solid rgba(255,217,138,.3);touch-action:manipulation}
+.xgr{position:relative;height:210px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,rgba(10,14,44,.75),rgba(38,20,76,.65));border:1px solid rgba(255,217,138,.36);touch-action:manipulation}
 .xgr.xgi0{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px}.xbig{font:700 22px Cinzel,Georgia,serif;color:#ffe9b8}
 .xgi{position:absolute;top:-44px;font-size:36px;cursor:pointer;user-select:none;animation:xgFall var(--d) linear forwards}
 @keyframes xgFall{to{transform:translateY(280px) rotate(40deg)}}
@@ -36,7 +36,7 @@ body .hero2{padding-bottom:clamp(18px,4vw,64px)}
 @keyframes xOpen{from{transform:rotateY(90deg) scale(1.15)}}
 .xstar{position:absolute;top:0;right:2px;z-index:3;font:normal 11px system-ui}
 .xbar{height:8px;margin:12px 0 8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
-.xbar i{display:block;height:100%;background:linear-gradient(90deg,#ee4560,#ffd98a);transition:width .5s}
+.xbar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#ec4899,#ffd98a);transition:width .5s}
 .xch{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .xch button{display:flex;flex-direction:column;align-items:center;min-width:0;padding:6px 2px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,217,138,.3);color:#ffe9b8;opacity:.65}
 .xch button span{font-size:22px}.xch small{font-size:9px}

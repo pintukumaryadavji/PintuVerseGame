@@ -1,8 +1,8 @@
 /* Rider Pro Rivals: cached parallax scenery, new scene every 20 s.
-   Real photos: put xmas/tokyo/dubai/snow/beach/volcano .jpg in images/rival/ */
+   Real photos: put newyear/tokyo/dubai/snow/beach/volcano .jpg in images/rival/ */
 const RVBG=(()=>{const TW=1024,TH_=384,cache={},photo={};
 // id, sky top/bottom, far, mid, ground a/b, fog, glow, night
-const L=[['xmas','#0a1634','#2c4a7a','#8fa6c8','#1c3150','#aebfdc','#a0b3d3','#4a6394','#ffc46a',1],
+const L=[['newyear','#05081e','#2b1d5e','#1e1d4a','#121330','#1b1f40','#161a36','#5b4694','#ffd97a',1],
 ['tokyo','#050718','#4a2160','#191634','#0e0c22','#12111f','#171526','#6a3b86','#ff3fb0',1],
 ['dubai','#0b1233','#c9803f','#3a2b3c','#1d1524','#3b2d22','#443426','#c99560','#ffc461',1],
 ['snow','#557fb0','#dbe7f0','#7d93ab','#2d4250','#e3ebf2','#d4dfe9','#e6eef5','#ffffff',0],
@@ -43,7 +43,7 @@ const tile=(x,c,pan,W,h,y,mirror)=>{const w=Math.max(mirror?c.width*h/c.height:T
 const scene=(x,i,pan,W,HY,al)=>{const[a,b]=get(i),p=photo[i];x.globalAlpha=al;
  if(p.complete&&p.naturalWidth)tile(x,p,pan*.05,W,HY+2,0,1);else{tile(x,a,pan*.05,W,HY+2,0);tile(x,b,pan*.25,W,HY+2,0)}x.globalAlpha=1};
 const mix=(a,b,f)=>'#'+[1,3,5].map(k=>Math.round(parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f).toString(16).padStart(2,'0')).join('');
-(new Image).src='images/rival/xmas.jpg';
+(new Image).src='images/rival/newyear.jpg';
 return{
  sky(x,time,pan,W,HY,th){const n=Math.floor(time/20),i=n%6,j=(n+1)%6,r=time%20,f=r>17?(r-17)/3:0;if(r>14)get(j);
   scene(x,i,pan,W,HY,1);if(f)scene(x,j,pan,W,HY,f);
